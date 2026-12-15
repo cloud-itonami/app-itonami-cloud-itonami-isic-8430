@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-843-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8430",
+  "ontologySha256": "8b49d9fd5d7757ad151a3e7b76b78b7fc94c4f2eebd3c537f5507f6f4c6a5abd",
+  "ontologyMetadataSha256": "32d8e355c718251fd1fb08a3316d9485aa611bf727b50805adca3cfed93df7d4",
+  "sdkTreeSha256": "4e4a8dbbf5f7fcbeb7df5d2915ca798230d2f0876b0516f66d27612d92bfc926",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "473b2dda7ebaea5c60c064adc2bc67b22ee4e5aab6e600dba8134aa435ddb3c6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6e956665b6f28216af54779a3bff2ee0f8c063bfe0c680a544d881edf6979ce8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c907c2920b7ddb1c19fdcecdb261e5656e718a03784f0dcfe7138061705a8f7a"
+    },
+    {
+      "path": "sdk/ontology/actions/acknowledgeAppeal.ts",
+      "sha256": "6046876a978796e1b2c9154c0734733eb84c1389a417da91beeac4651058ac48"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "f561f91c011c39bbda1a286197339277cf6c39295345636c94b156777d0c70df"
+    },
+    {
+      "path": "sdk/ontology/actions/completeEligibilityChecklist.ts",
+      "sha256": "de12a895cbdb502b731d7a869c19e14824ed2c8450cd146c0ce121be220b7d19"
+    },
+    {
+      "path": "sdk/ontology/actions/logPaymentDisbursement.ts",
+      "sha256": "afdd0ade54f8818b163820a55e3ed8e829c619fad6c44981c73351ec603b4e96"
+    },
+    {
+      "path": "sdk/ontology/actions/registerClaimant.ts",
+      "sha256": "2b0540c051560efa49134743c3b4709e34a33efcecc86c9a97958b20aeaf8b9a"
+    },
+    {
+      "path": "sdk/ontology/actions/submitBenefitsApplication.ts",
+      "sha256": "ae7dcc60fbd98d11082aa6c13fd6e44b13ebab7972378ba3b35798fb70f012b0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "76fc9619947bed4d763bc1a2be71ddd71ede00abf980ee8ed24748530d42ee25"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c088f769c89d62d25938c8c969c104a8af62fa9d85fd1058e9ade2bbb9e4d0cd"
+    },
+    {
+      "path": "sdk/ontology/objects/AppealIntake.ts",
+      "sha256": "091e50a08c5c2810abb9b16ca043ad15a7df3cc64058b8bec14bfacb9ed3c951"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditTrailEntry.ts",
+      "sha256": "10e127c5298f343d642cd697335d7a371e969c9b2ebda2ca08fd1ca3f8b89607"
+    },
+    {
+      "path": "sdk/ontology/objects/BenefitsApplication.ts",
+      "sha256": "2edb8586e4f30c363972457a343c4901c5a70eb1798b3239188e84bbf340032c"
+    },
+    {
+      "path": "sdk/ontology/objects/ClaimantRecord.ts",
+      "sha256": "16b81152d763e82cc2c33098f250e7f11798fb9c9ea26b8fcbafcefb61937c54"
+    },
+    {
+      "path": "sdk/ontology/objects/EligibilityChecklist.ts",
+      "sha256": "1f81d10f147206c6a685bcfbebc31ba0cdd0e17f3a73ce0100754baf3a60afa8"
+    },
+    {
+      "path": "sdk/ontology/objects/PaymentRecord.ts",
+      "sha256": "057c76a3192dc00e2bcf32c739c86fd128cad9aa8681699b7f947eeebc29783d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

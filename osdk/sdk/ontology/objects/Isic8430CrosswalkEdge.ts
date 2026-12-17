@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BenefitsApplication } from './BenefitsApplication.js';
+import type { Isic8430ConceptNode } from './Isic8430ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,43 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EligibilityChecklist {
+export namespace Isic8430CrosswalkEdge {
   export type PropertyKeys =
-    | 'applicationId'
-    | 'checklistId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'itemsCompleted'
-    | 'itemsTotal'
-    | 'lastUpdated'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly application: $SingleLinkAccessor<BenefitsApplication>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8430ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChecklistId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checklistId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace EligibilityChecklist {
     /**
      *   property status: active
      *
-     *   display name: 'ItemsCompleted'
+     *   display name: 'MappingRelation'
      */
-    readonly itemsCompleted: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemsTotal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemsTotal: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace EligibilityChecklist {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EligibilityChecklist, EligibilityChecklist.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8430CrosswalkEdge, Isic8430CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EligibilityChecklist.Props = keyof EligibilityChecklist.Props,
-  > = $Osdk.Instance<EligibilityChecklist, OPTIONS, K>;
+    K extends keyof Isic8430CrosswalkEdge.Props = keyof Isic8430CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8430CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EligibilityChecklist.Props = keyof EligibilityChecklist.Props,
+    K extends keyof Isic8430CrosswalkEdge.Props = keyof Isic8430CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EligibilityChecklist extends $ObjectTypeDefinition {
+export interface Isic8430CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EligibilityChecklist';
-  primaryKeyApiName: 'checklistId';
+  apiName: 'Isic8430CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EligibilityChecklist.ObjectSet;
-    props: EligibilityChecklist.Props;
-    linksType: EligibilityChecklist.Links;
-    strictProps: EligibilityChecklist.StrictProps;
-    requiredProps: 'checklistId';
-    apiName: 'EligibilityChecklist';
-    description: 'Documentation-only eligibility checklist completed by the administrative robot; not a determination.';
-    displayName: 'Eligibility Checklist';
+    objectSet: Isic8430CrosswalkEdge.ObjectSet;
+    props: Isic8430CrosswalkEdge.Props;
+    linksType: Isic8430CrosswalkEdge.Links;
+    strictProps: Isic8430CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8430CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8430 concepts to external registries.';
+    displayName: 'ISIC-8430 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,36 +160,42 @@ export interface EligibilityChecklist extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      application: $ObjectMetadata.Link<BenefitsApplication, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic8430ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checklistId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationId'
+       *   display name: 'CanonicalTargetId'
        */
-      applicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChecklistId'
+       *   display name: 'ConceptNodeId'
        */
-      checklistId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface EligibilityChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ItemsCompleted'
+       *   display name: 'MappingRelation'
        */
-      itemsCompleted: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemsTotal'
+       *   display name: 'OntologyVerificationState'
        */
-      itemsTotal: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface EligibilityChecklist extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EligibilityChecklist';
+    rid: 'ri.Isic8430CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'checklistId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EligibilityChecklist = {
+export const Isic8430CrosswalkEdge = {
   type: 'object',
-  apiName: 'EligibilityChecklist',
+  apiName: 'Isic8430CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checklistId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EligibilityChecklist',
+    rid: 'ri.Isic8430CrosswalkEdge',
   },
-} satisfies EligibilityChecklist & { internalDoNotUseMetadata: { rid: string } } as EligibilityChecklist;
+} satisfies Isic8430CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8430CrosswalkEdge;

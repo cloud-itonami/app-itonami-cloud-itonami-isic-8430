@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BenefitsApplication } from './BenefitsApplication.js';
-import type { AppealIntake } from './AppealIntake.js';
+import type { Isic8430SchemeEntry } from './Isic8430SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ClaimantRecord {
+export namespace Isic8430Receipt {
   export type PropertyKeys =
-    | 'claimantId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEligibleForChecklist'
-    | 'legalName'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly filedAppeals: AppealIntake.ObjectSet;
-    readonly submittedApplications: BenefitsApplication.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8430SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimantId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimantId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +70,39 @@ export namespace ClaimantRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsEligibleForChecklist'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEligibleForChecklist: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'ReceiptId'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,41 +118,41 @@ export namespace ClaimantRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationStatus: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ClaimantRecord, ClaimantRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8430Receipt, Isic8430Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ClaimantRecord.Props = keyof ClaimantRecord.Props,
-  > = $Osdk.Instance<ClaimantRecord, OPTIONS, K>;
+    K extends keyof Isic8430Receipt.Props = keyof Isic8430Receipt.Props,
+  > = $Osdk.Instance<Isic8430Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ClaimantRecord.Props = keyof ClaimantRecord.Props,
+    K extends keyof Isic8430Receipt.Props = keyof Isic8430Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ClaimantRecord extends $ObjectTypeDefinition {
+export interface Isic8430Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ClaimantRecord';
-  primaryKeyApiName: 'claimantId';
+  apiName: 'Isic8430Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ClaimantRecord.ObjectSet;
-    props: ClaimantRecord.Props;
-    linksType: ClaimantRecord.Links;
-    strictProps: ClaimantRecord.StrictProps;
-    requiredProps: 'claimantId';
-    apiName: 'ClaimantRecord';
-    description: 'Registered individual or entity seeking social security benefits under ISIC Rev.5 8430.';
-    displayName: 'Claimant Record';
+    objectSet: Isic8430Receipt.ObjectSet;
+    props: Isic8430Receipt.Props;
+    linksType: Isic8430Receipt.Links;
+    strictProps: Isic8430Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8430Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8430.';
+    displayName: 'ISIC-8430 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface ClaimantRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      filedAppeals: $ObjectMetadata.Link<AppealIntake, true>;
-      submittedApplications: $ObjectMetadata.Link<BenefitsApplication, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8430SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'claimantId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimantId'
+       *   display name: 'CanonicalTargetId'
        */
-      claimantId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +205,39 @@ export interface ClaimantRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEligibleForChecklist'
+       *   display name: 'OntologyVerificationState'
        */
-      isEligibleForChecklist: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'ReceiptId'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,25 +253,25 @@ export interface ClaimantRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
+       *   display name: 'VerifiedAt'
        */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ClaimantRecord';
+    rid: 'ri.Isic8430Receipt';
     status: 'ACTIVE';
-    titleProperty: 'claimantId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ClaimantRecord = {
+export const Isic8430Receipt = {
   type: 'object',
-  apiName: 'ClaimantRecord',
+  apiName: 'Isic8430Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'claimantId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ClaimantRecord',
+    rid: 'ri.Isic8430Receipt',
   },
-} satisfies ClaimantRecord & { internalDoNotUseMetadata: { rid: string } } as ClaimantRecord;
+} satisfies Isic8430Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8430Receipt;
